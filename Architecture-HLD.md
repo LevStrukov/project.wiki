@@ -85,7 +85,7 @@
 
 # 🖼️ HLD Диаграмма
 
-*(PNG появится здесь после генерации)*
+![alt](https://github.com/LevStrukov/project/blob/main/hld_diagram_updated.png)
 
 ---
 
