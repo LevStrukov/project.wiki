@@ -1,213 +1,136 @@
 # 🧩 Структурная декомпозиция проекта (WBS)
 
-Декомпозиция выполнена по трём осям:
-1) этапы жизненного цикла разработки,  
-2) архитектурные модули,  
-3) продуктовые релизы (MVP → Full).
+## 🎯 Дерево задач по спринтам
+
+### 🟢 **Спринт MVP (Foundation)**
+
+#### ⚙️ Core & Math
+- [ ] **\[MVP-01\] Реализация базовых математических типов** `est: 3`
+- [ ] **\[MVP-02\] Реализация утилитарных математических функций** `est: 2`
+
+#### 📦 Object System
+- [ ] **\[MVP-03\] Создание класса Triangle и Object** `est: 3`
+- [ ] **\[MVP-04\] Реализация парсера .obj файлов** `est: 5`
+- [ ] **\[MVP-05\] Реализация метода Object::UpdateTriangles()** `est: 3`
+
+#### 🎥 Camera & Scene
+- [ ] **\[MVP-06\] Реализация камеры и матрицы вида (LookAt)** `est: 5`
+- [ ] **\[MVP-07\] Создание класса Scene** `est: 1`
+
+#### 🖌️ Render Pipeline & Rasterizer
+- [ ] **\[MVP-08\] Реализация основных этапов рендер-пайплайна** `est: 8`
+- [ ] **\[MVP-09\] Реализация растеризатора и Depth Buffer** `est: 8`
+- [ ] **\[MVP-10\] Реализация TriangleCallback** `est: 2`
+
+#### 🧪 Testing & Demo
+- [ ] **\[MVP-11\] Создание демо-сцены для MVP** `est: 3`
 
 ---
 
-# 🌱 1. Декомпозиция по релизам (MVP → Full)
+### 🔵 **Спринт Release 1 (Textures & Lights)**
 
-## 📦 1.1. MVP (минимально работоспособный продукт)
+#### 💡 Lighting
+- [ ] **\[R1-01\] Расчет нормалей для треугольников** `est: 2`
+- [ ] **\[R1-02\] Реализация Directional Light** `est: 5`
 
-### 🔹 1.1.1. Основные модули MVP
-- Парсер OBJ (вершины, UV, треугольники)
-- Трансформации объектов (translate, rotate, scale)
-- Матрицы: модель, вид, проекция
-- Простейшая камера (позиция, цель)
-- Basic Renderer:
-  - back-face culling  
-  - clipping по near plane  
-  - screen projection  
-- Растеризация без текстур
-- Depth buffer (float)
-- Callback API:
-  - PixelCallback  
-  - TriangleCallback  
+#### 🖼️ Textures
+- [ ] **\[R1-03\] Улучшение парсера .obj для загрузки UV-координат** `est: 3`
+- [ ] **\[R1-04\] Реализация перспективно-корректной текстуры** `est: 8`
+- [ ] **\[R1-05\] Создание класса Texture и загрузка из bitmap** `est: 5`
+
+#### 🎯 Collisions
+- [ ] **\[R1-06\] Реализация Collider и SphereCollider** `est: 3`
+- [ ] **\[R1-07\] Функция проверки столкновений** `est: 5`
 
 ---
 
-## 🚀 1.2. Release 1 — Расширенная версия
+### 🟣 **Спринт Release 2 (Advanced Features)**
 
-### 🔹 1.2.1. Новые модули
-- Textured rasterizer (перспективно-корректный UV)
-- Источники света (directional)
-- Нормали треугольников + dot lighting
-- Несколько объектов в сцене
-- Набор коллайдеров:
-  - SphereCollider  
-  - проверка пересечения объектов  
-- Улучшенный Object::UpdateTriangles
-- Улучшенный .obj loader (1 UV per vertex)
+#### 🚀 Performance & Optimizations
+- [ ] **\[R2-01\] Добавление профайлера** `est: 3`
+- [ ] **\[R2-02\] Многопоточность рендерера** `est: 13`
 
----
+#### ✨ Graphics & Materials
+- [ ] **\[R2-03\] Реализация Point Light и Spot Light** `est: 8`
+- [ ] **\[R2-04\] Создание системы материалов** `est: 5`
+- [ ] **\[R2-05\] Загрузка текстур из PNG/JPG** `est: 5`
 
-## 🏛️ 1.3. Release 2 — Полнофункциональная версия
-
-### 🔹 1.3.1. Улучшения
-- Несколько типов света (spot, point)  
-- Многопоточность рендерера (опционально)  
-- Расширенная система материалов  
-- AABB-коллайдеры  
-- Профайлер FPS / render time  
-- Загрузка текстур из PNG/JPG  
-- Интерфейс «Engine Settings»  
+#### 🛠️ Collisions & Tooling
+- [ ] **\[R2-06\] Реализация AABB коллайдера** `est: 5`
+- [ ] **\[R2-07\] Интерфейс Engine Settings** `est: 3`
 
 ---
 
-# 🧱 2. Декомпозиция по архитектурным модулям
+### 📚 **Спринт Documentation & Polish**
 
-## 🔶 2.1. Math & Core
-- vec3d, vec2d  
-- mat4x4  
-- dot/cross  
-- normalize  
-- perspective division  
-- utility interpolation  
+#### 📖 Documentation
+- [ ] **\[DOC-01\] Создание примера использования API** `est: 3`
+- [ ] **\[DOC-02\] Документация по ключевым классам** `est: 5`
 
 ---
 
-## 🔶 2.2. Object System
-- Object  
-- Треугольники (triangle)  
-- matModel  
-- trisOriginal / tris  
-- Загрузка OBJ  
-- UpdateTriangles()  
-- Применение transform'ов  
+## 🏗️ Архитектурные модули
 
----
+### 🔶 Math & Core
+- vec3d, vec2d, mat4x4
+- dot/cross, normalize, perspective division
 
-## 🔶 2.3. Scene
-- Коллекция объектов  
-- Список источников света  
-- Обработка трансформаций сцены  
+### 🔶 Object System
+- Object, Triangle, matModel
+- OBJ parser, UpdateTriangles()
 
----
+### 🔶 Scene
+- Коллекция объектов
+- Список источников света
 
-## 🔶 2.4. Camera
-- Позиция камеры  
-- Target (lookAt)  
-- Up вектор  
-- Matrix_LookAt  
-- Управление камерой:
-  - вращение  
-  - движение  
+### 🔶 Camera
+- Position, Target, Up вектор
+- Matrix_LookAt, управление камерой
 
----
-
-## 🔶 2.5. Render Pipeline (Engine)
-### Стадии пайплайна
-1. View transform  
+### 🔶 Render Pipeline
+1. View transform
 2. Projection transform  
-3. Back-face culling  
-4. Near-plane clipping  
-5. Triangle sorting (z-sort)  
-6. Screen projection  
-7. Boundary clipping  
-8. Rasterization  
+3. Back-face culling
+4. Near-plane clipping
+5. Triangle sorting
+6. Screen projection
+7. Boundary clipping
+8. Rasterization
+
+### 🔶 Rasterizer
+- Scanline алгоритм
+- Depth buffer
+- PixelCallback
+
+### 🔶 Lighting
+- Directional light
+- Нормали, dot lighting
+
+### 🔶 Collision System
+- Collider, SphereCollider
+- collision detection
 
 ---
 
-## 🔶 2.6. Rasterizer
-- Scanline алгоритм  
-- Перспективно-корректные UV  
-- Depth buffer  
-- PixelCallback  
+## 📊 Статус выполнения
+
+**Overall Progress: 0%**
+
+| Спринт | Всего задач | Выполнено | Прогресс |
+|--------|-------------|-----------|----------|
+| MVP | 11 | 0 | 0% |
+| Release 1 | 7 | 0 | 0% |
+| Release 2 | 7 | 0 | 0% |
+| Documentation | 2 | 0 | 0% |
 
 ---
 
-## 🔶 2.7. Lighting
-- Directional light  
-- Нормали  
-- dot(normal, lightDir)  
-- intensity clamp  
+## 🔄 Жизненный цикл разработки
 
----
-
-## 🔶 2.8. Collision System
-- Collider (базовый)  
-- SphereCollider  
-- collision(Object, Object)  
-
----
-
-# 🔧 3. Декомпозиция по этапам жизненного цикла
-
-## 📘 3.1. Анализ
-- Сбор требований  
-- Разработка HLD  
-- Проработка рендер-пайплайна  
-- Декомпозиция модулей  
-
----
-
-## 🧩 3.2. Проектирование
-- Структура движка  
-- Проектирование классов:  
-  - Engine  
-  - Object  
-  - Camera  
-  - Scene  
-- Проектирование колбек-интерфейсов  
-
----
-
-## 💻 3.3. Разработка
-- Реализация Math  
-- Реализация Object loader  
-- Render Pipeline  
-- Rasterizer  
-- Collision system  
-- Тестовые сцены  
-- CI/CD (опционально)  
-
----
-
-## 🔬 3.4. Тестирование
-- Unit tests (Math)  
-- Тесты загрузки OBJ  
-- Тесты рендеринга  
-- Тесты коллизий  
-- Производительные тесты  
-
----
-
-## 📦 3.5. Внедрение
-- Использование в другом приложении  
-- Примеры (samples)  
-- Документация по API  
-
----
-
-## 🛠️ 3.6. Сопровождение
-- Исправление багов  
-- Добавление новых возможностей  
-- Оптимизации  
-
----
-
-# 🌳 Дополнительно: визуальная структура (текстовое дерево)
-
-## Уровень 1 (главные подсистемы)
-- Math  
-- Object System  
-- Scene  
-- Camera  
-- Render Pipeline  
-- Rasterizer  
-- Lighting  
-- Collisions  
-- API Layer  
-- Documentation & Samples  
-
-## Уровень 2 (подсистемы)
-- Object loader → OBJ parser / UpdateTriangles  
-- Render pipeline → culling / clipping / sorting / projection  
-- Rasterizer → UV / scanline / depth  
-- Scene → objects / lights  
-- Camera → position / rotation  
-- Lighting → directional / intensity  
-- Collisions → sphere / intersection  
+- **📘 Анализ** ✅ Завершено
+- **🧩 Проектирование** ✅ Завершено  
+- **💻 Разработка** 🟡 В процессе
+- **🔬 Тестирование** ⚪ Не начато
+- **📦 Внедрение** ⚪ Не начато
+- **🛠️ Сопровождение** ⚪ Не начато
 
